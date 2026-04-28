@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Heba 💖 Experience</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:black;
+  overflow:hidden;
+  color:pink;
+}
+
+/* شاشة */
+.screen{
+  display:none;
+  width:100%;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  position:absolute;
+}
+
+.active{
+  display:flex;
+  animation:fade 1s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(1.1);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* زرار */
+button{
+  background:pink;
+  border:none;
+  padding:12px 20px;
+  border-radius:25px;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.2s;
+}
+button:active{
+  transform:scale(0.9);
+}
+
+/* اسم هبه الطاير */
+.floatingName{
+  position:absolute;
+  color:pink;
+  font-weight:bold;
+  font-size:18px;
+  animation:fly 6s linear infinite;
+}
+
+@keyframes fly{
+  0%{transform:translate(0,100vh) rotate(0deg);}
+  100%{transform:translate(100vw,-10vh) rotate(360deg);}
+}
+
+/* قلوب */
+.heart{
+  position:absolute;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+
+/* انتقال */
+.glow{
+  animation:glow 1s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 5px pink;}
+  to{text-shadow:0 0 25px hotpink;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- المرحلة 1 -->
+<div id="s1" class="screen active">
+  <h1 class="glow">Heba 💖</h1>
+  <button onclick="next(2)">ابدأ التجربة ✨</button>
+</div>
+
+<!-- المرحلة 2 -->
+<div id="s2" class="screen">
+  <h2>مرحلة المشاعر 💖</h2>
+  <p>كل حاجة هنا معمولة ليكي بس 😏</p>
+  <button onclick="next(3)">استمرار ➜</button>
+</div>
+
+<!-- المرحلة 3 -->
+<div id="s3" class="screen">
+  <h2>اللحظة الخاصة ✨</h2>
+  <p>المكان ده معمول عشانك إنتي بس 💖</p>
+  <button onclick="next(4)">شوف المفاجأة 🎁</button>
+</div>
+
+<!-- المرحلة 4 -->
+<div id="s4" class="screen">
+  <h1 class="glow">💖 Heba 💖</h1>
+  <h3>إنتي القمر اللي منور كل حاجة 🌙</h3>
+</div>
+
+<script>
+
+/* تنقل بين المراحل */
+function next(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+
+  if(n==4){
+    startEffects();
+  }
+}
+
+/* قلوب */
+function heart(){
+  let h=document.createElement("div");
+  h.classList.add("heart");
+  h.innerText="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*20+10)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+
+/* اسم هبه بيطير */
+function floatingName(){
+  let n=document.createElement("div");
+  n.classList.add("floatingName");
+  n.innerText="Heba 💖";
+  n.style.left=Math.random()*100+"vw";
+  n.style.top=Math.random()*100+"vh";
+  document.body.appendChild(n);
+  setTimeout(()=>n.remove(),6000);
+}
+
+/* تشغيل المؤثرات */
+function startEffects(){
+  setInterval(heart,200);
+  setInterval(floatingName,500);
+}
+
+</script>
+
+</body>
+</html>
